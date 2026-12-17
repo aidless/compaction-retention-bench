@@ -1,0 +1,45 @@
+{
+  "built_at": "2026-12-15T19:12:36+08:00",
+  "cases": [
+    {
+      "id": "c1_code",
+      "source": "sanitized local script fixture",
+      "chars": 9159,
+      "facts": 3,
+      "evidence": 3,
+      "sha256_16": "6eea44c3169ed97a"
+    },
+    {
+      "id": "c2_prose",
+      "source": "sanitized excerpt of a 2026-12-14 AI news digest",
+      "chars": 8605,
+      "facts": 4,
+      "evidence": 5,
+      "sha256_16": "524fc1e3d7cb299b"
+    },
+    {
+      "id": "c3_config",
+      "source": "sanitized YAML config fixture (provider names changed)",
+      "chars": 12906,
+      "facts": 3,
+      "evidence": 3,
+      "sha256_16": "e03adb370409376a"
+    },
+    {
+      "id": "c4_json",
+      "source": "GitHub Release API response, anthropics/claude-code (public)",
+      "chars": 6785,
+      "facts": 3,
+      "evidence": 3,
+      "sha256_16": "00804551b4de90b8"
+    },
+    {
+      "id": "c5_log",
+      "source": "pytest output generated from a fixture",
+      "chars": 1685,
+      "facts": 3,
+      "evidence": 4,
+      "sha256_16": "5cc167b7075dfcfd"
+    }
+  ]
+}

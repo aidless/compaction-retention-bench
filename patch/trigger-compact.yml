@@ -1,0 +1,13 @@
+# Example override that makes compaction fire in a headless session
+# (provider id and model id below are placeholders — set them for your setup).
+# Usage: <agent> --profile headless --patch <this file> --json "<task>"
+- id: compaction-basic
+  config:
+    auto: true
+    thresholdRatio: 0.032      # 1,000,000 window -> threshold 32,000 tokens
+    headroomTokens: 1000       # default 65,536 would push the threshold to 800,000
+    retainRatio: 0.004         # keep tail ~3,869 tokens (must be < threshold)
+    maxTokens: 8000            # default = headroomTokens(1000), too small for a summary
+    summarizationProvider: YOUR_PROVIDER_ID
+    summarizationModel: YOUR_SUMMARY_MODEL_ID
+    compactionRetries: 1

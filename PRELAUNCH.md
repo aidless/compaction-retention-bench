@@ -20,12 +20,16 @@ Browser render check (Playwright + system Chrome): desktop 1280px and mobile 390
 screenshots; `document.styleSheets.length = 1`, `overflowX = false`, no pageerror, anchor nav works.
 Screenshots live in `.shots/` (git-ignored).
 
-## Manual gates — still OPEN before public launch
+## Manual gates
 
-1. [ ] Replace `<link>` / `<链接>` placeholders in `launch/x-thread.md`, `launch/hacker-news.md`, `launch/reddit-localllama.md` with the live repo URL.
-2. [ ] Create a public GitHub repo, push `main` (5 local commits, working tree clean).
-3. [ ] Settings → Pages → Source: GitHub Actions (`.github/workflows/pages.yml` deploys `site/`). Confirm the Pages URL loads and footer links resolve to the repo.
-4. [ ] Confirm the repo CI run (`.github/workflows/ci.yml`) is green on GitHub.
+1. [x] Replace `<link>` / `<链接>` placeholders in `launch/*.md` → https://github.com/aidless/compaction-retention-bench (commit 18ceaab).
+2. [x] Public repo created and `main` pushed: https://github.com/aidless/compaction-retention-bench
+3. [x] Pages enabled (build_type=workflow); live: https://aidless.github.io/compaction-retention-bench/ (200; footer links derive to the repo; no console errors, overflowX false in live browser check).
+4. [x] Both GitHub runs green at 2026-12-17T06:46Z: ci (success), pages (success).
+5. [ ] Post in order: X thread (Chinese or English), HN Show HN, Reddit r/LocalLLaMA, Douyin/Xiaohongshu video + caption.
+6. [ ] After 72h: record impressions / comments / issues against the 14-day continue-or-stop criteria.
+
+### Superseded old gate notes (kept for history)
 5. [ ] Post in order: X thread (Chinese or English), HN Show HN, Reddit r/LocalLLaMA, Douyin/Xiaohongshu video + caption.
 6. [ ] After 72h: record impressions / comments / issues against the 14-day continue-or-stop criteria.
 

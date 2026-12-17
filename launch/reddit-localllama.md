@@ -4,7 +4,7 @@
 
 **Body:**
 
-I built a small bench for context compaction in agent scaffolds: https://<link>
+I built a small bench for context compaction in agent scaffolds: https://https://github.com/aidless/compaction-retention-bench
 
 It separates verbatim evidence retention from gold-fact answer score and records three denominators (material chars / compressed chars / request prompt tokens). Repo has 5 sanitized fixtures, curated results, and a `verify.py --selftest` (19 checks).
 
@@ -18,4 +18,4 @@ What I measured (5 fixtures, ~8–13k chars, one machine):
 
 Caveats: tiny n, one workspace, model-snapshot confound in the one-shot arms, lexical matching only. Directional, not a leaderboard.
 
-Repo (MIT code, CC BY 4.0 data): https://<link> — `python3 bench.py --selftest`, `python3 verify.py --selftest`. Results from other scaffolds welcome via the issue template.
+Repo (MIT code, CC BY 4.0 data): https://https://github.com/aidless/compaction-retention-bench — `python3 bench.py --selftest`, `python3 verify.py --selftest`. Results from other scaffolds welcome via the issue template.

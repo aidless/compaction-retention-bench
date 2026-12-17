@@ -20,4 +20,4 @@ Caveats: 5 fixtures (1.7k–13k chars) from one workspace, small n, known model-
 
 `python3 bench.py --selftest` runs offline. Issues with results from other scaffolds are welcome.
 
-Repo: <link>
+Repo: https://github.com/aidless/compaction-retention-bench

@@ -1,5 +1,7 @@
 # compaction-retention-bench
 
+Repo: <https://github.com/aidless/compaction-retention-bench>
+
 A small, reproducible practitioner bench for **context compaction in LLM agent scaffolds**.
 It scores two things separately on the same fixtures:
 

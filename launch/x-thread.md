@@ -7,13 +7,13 @@
 5/ 修剪器是摘要之前独立的一层损失。同一段材料分 3 段喂：prune 0 次，留存 0.8；一次喂整段：prune 2 次，留存 0.4。你以为是摘要丢的，其实是工具输出先被砍了。
 6/ 默认参数下压缩几乎不触发：1M 窗口 + thresholdRatio 0.8 → 阈值 800,000 token。本轮得覆盖成 0.032 / headroom 1000 / retain 0.004 才真的压起来。
 7/ 边界：5 例、1.7k–13k 字符、单机、同一人的工作区；摘要臂与答案臂模型快照不同（已知混杂）；只测逐字留存，不测改写层。当方向性读数，不当榜单。
-8/ 代码 MIT + 数据 CC BY 4.0。`python3 bench.py --selftest`（不联网）→ `python3 verify.py --selftest`（19 条断言复算本文所有数字）。欢迎把你 scaffold 的压缩结果按同一 schema 提 issue。repo：<链接>
+8/ 代码 MIT + 数据 CC BY 4.0。`python3 bench.py --selftest`（不联网）→ `python3 verify.py --selftest`（19 条断言复算本文所有数字）。欢迎把你 scaffold 的压缩结果按同一 schema 提 issue。repo：https://github.com/aidless/compaction-retention-bench
 
 ---
 
 # X thread（English version, 7 posts）
 
-1/ I measured context compaction on agent scaffolds with 5 de-identified fixtures. Two separate scores: verbatim evidence retention, and answer score (gold facts hit). Repo + all curated data: <link>
+1/ I measured context compaction on agent scaffolds with 5 de-identified fixtures. Two separate scores: verbatim evidence retention, and answer score (gold facts hit). Repo + all curated data: https://github.com/aidless/compaction-retention-bench
 2/ One-shot arms, same ~35% material budget: edge 0.5667, keyword 0.7633, LLM chunk summary 0.7033, production prompt replica 0.4167 retention.
 3/ 0.4167 is a LOWER BOUND — it has no task context. Hooking the real compaction pipeline with a live task: first run 0.6933 retention, 0.8333 answer facts; on the 4 cases that were actually compressed: 0.8667.
 4/ Single scans lie. 4 runs of the same 5 fixtures: run means 0.6933 / 0.7333 / 0.6667 / 0.6 (mean of means 0.6733, range 0.6–0.7333). One code case fell from 1.0 to 0.3333 across repeats.

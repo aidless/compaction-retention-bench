@@ -1,5 +1,7 @@
 # compaction-retention-bench（压缩留存验收台）
 
+Repo: <https://github.com/aidless/compaction-retention-bench>
+
 一个很小、可复现的**Agent 上下文压缩验收台**：同一批 5 个脱敏案例、同一个 ~35% 材料预算，
 分开测两件事：
 

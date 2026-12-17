@@ -165,10 +165,10 @@ overrides and repetition count.
 ## Related follow-up (internal extended line, not reproduced here)
 
 A larger internal evaluation line on 50 cases and a decision/constraint type-strengthening
-pool (16 cases) reports exploratory 95% cluster-bootstrap CIs. On the 16-case pool,
-`summary2` (two-round merge) vs `edge` on decision-type evidence is **+0.350 [0.120, 0.568]**
-(passes), vs `keyword` **+0.107 [−0.209, 0.402]** (does not pass); the second-round
-pre-registered primary criterion was not met. Those numbers come from separate fixtures
+pool (24 cases over three rounds) reports 95% cluster-bootstrap CIs. On the 24-case pool,
+`summary2` (three-round merge) vs `edge` on decision-type evidence is **+0.360 [0.183, 0.532]**
+(passes), vs `keyword` **+0.193 [−0.029, 0.392]** (does not pass); the pre-registered
+primary criterion was not met. Those numbers come from separate fixtures
 (`evals/compaction-retention`) and are **not** asserted by this repo's `verify.py`; the
 5-fixture numbers above and their checks are unchanged.
 

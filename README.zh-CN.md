@@ -2,6 +2,10 @@
 
 Repo: <https://github.com/aidless/compaction-retention-bench>
 
+> **兄弟仓库：**[aidless/context-retention-bench](https://github.com/aidless/context-retention-bench)
+> 是同一批 5 个案例、同一轮 25 cells 一次性实验的另一个独立整理版本，只覆盖一次性压缩臂；
+> 本仓库额外包含生产 split-feed 真管线、修剪器消融、重复性四轮、`verify.py` 断言与展示页。
+
 一个很小、可复现的**Agent 上下文压缩验收台**：同一批 5 个脱敏案例、同一个 ~35% 材料预算，
 分开测两件事：
 

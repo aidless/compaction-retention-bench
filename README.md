@@ -2,6 +2,11 @@
 
 Repo: <https://github.com/aidless/compaction-retention-bench>
 
+> **Sibling repo:** [aidless/context-retention-bench](https://github.com/aidless/context-retention-bench)
+> is a second, independently built write-up of the same 5-fixture experiment (the same 25 one-shot
+> cells). It covers the one-shot arms only; this repo adds the production split-feed runs, the
+> pruner ablation, repeatability runs, `verify.py` checks and the live showcase page.
+
 A small, reproducible practitioner bench for **context compaction in LLM agent scaffolds**.
 It scores two things separately on the same fixtures:
 

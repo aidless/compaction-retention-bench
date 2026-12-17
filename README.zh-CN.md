@@ -79,6 +79,14 @@ python3 report.py                    # 重建 RESULTS.md
   [榜单](https://compaction-eval.github.io/CompAct-Bench/)；协议参考 `arXiv:2612.22551`。
   本仓库是实践者补充（小、自助、生产路径），不替代它们。
 
+## 相关后续（内部扩展线，未并入本仓）
+
+同一研究线的更大内部评测（50 例全量 + 决策/约束类型强化 16 例池）报告了 exploratory 结果：
+16 例池中 `summary2`（两轮合并）相对 `edge` 的 decision 类逐字留存 Δ **+0.350 [0.120, 0.568]**
+（过线），相对 `keyword` **+0.107 [−0.209, 0.402]**（未过线）；第二轮预注册主判据未满足。
+这些数字来自独立夹具（`evals/compaction-retention`），**不由**本仓 `verify.py` 断言；
+本仓 5 例读数与判据不变。
+
 ## 许可
 
 代码 MIT；数据、案例与文本 CC BY 4.0，见 [LICENSE](LICENSE)。

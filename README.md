@@ -162,6 +162,16 @@ Open an issue with your agent adapter's numbers using the same 5 fixtures and th
 Codex, OpenCode, custom harnesses) are welcome; please include the model id, compaction trigger
 overrides and repetition count.
 
+## Related follow-up (internal extended line, not reproduced here)
+
+A larger internal evaluation line on 50 cases and a decision/constraint type-strengthening
+pool (16 cases) reports exploratory 95% cluster-bootstrap CIs. On the 16-case pool,
+`summary2` (two-round merge) vs `edge` on decision-type evidence is **+0.350 [0.120, 0.568]**
+(passes), vs `keyword` **+0.107 [−0.209, 0.402]** (does not pass); the second-round
+pre-registered primary criterion was not met. Those numbers come from separate fixtures
+(`evals/compaction-retention`) and are **not** asserted by this repo's `verify.py`; the
+5-fixture numbers above and their checks are unchanged.
+
 ## License
 
 Code: MIT. Data, fixtures and text: CC BY 4.0. See [LICENSE](LICENSE).

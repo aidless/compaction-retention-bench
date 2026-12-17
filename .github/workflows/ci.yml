@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: bench selftest (offline, stdlib only)
+        run: python3 bench.py --selftest
+      - name: verify every quoted number from results/
+        run: python3 verify.py --selftest
+      - name: RESULTS.md is up to date
+        run: |
+          python3 report.py --out /tmp/RESULTS.md > /dev/null
+          diff -u RESULTS.md /tmp/RESULTS.md
+      - name: compile check
+        run: python3 -m py_compile bench.py report.py verify.py live_probe.py docs/make_chart.py video/render_video.py

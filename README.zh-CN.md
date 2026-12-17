@@ -10,6 +10,8 @@
 
 > 这不是厂商榜单，是用 5 个真实会话材料整理出的工作台式测量；样本小、单机、单次多，读数只当方向性信号。
 
+![Results chart](docs/results.png)
+
 ## 核心读数（2026-12-16，5 例）
 
 完整表由 `python3 report.py` 从 `results/` 重算；`python3 verify.py --selftest` 复核并断言本文引用的每个数字（19 条）。

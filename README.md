@@ -12,6 +12,8 @@ Cost is recorded at three denominators: material chars → compressed material c
 > real agent sessions. Current numbers are small-sample, single-machine readings and should be read
 > as directional, not definitive. See **Limitations**.
 
+![Results chart](docs/results.png)
+
 ## Results (built 2026-12-16, 5 fixtures)
 
 `python3 report.py` rebuilds [RESULTS.md](RESULTS.md); `python3 verify.py --selftest` recomputes and

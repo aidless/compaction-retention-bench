@@ -10,7 +10,9 @@
 
 > 这不是厂商榜单，是用 5 个真实会话材料整理出的工作台式测量；样本小、单机、单次多，读数只当方向性信号。
 
-![Results chart](docs/results.png)
+![演示：bench 列表、自测、verify](docs/demo.gif)
+
+![结果图](docs/results.png)
 
 ## 核心读数（2026-12-16，5 例）
 

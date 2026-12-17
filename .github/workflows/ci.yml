@@ -21,4 +21,4 @@ jobs:
           python3 report.py --out /tmp/RESULTS.md > /dev/null
           diff -u RESULTS.md /tmp/RESULTS.md
       - name: compile check
-        run: python3 -m py_compile bench.py report.py verify.py live_probe.py docs/make_chart.py video/render_video.py
+        run: python3 -m py_compile bench.py report.py verify.py live_probe.py docs/make_chart.py docs/make_demo_gif.py video/render_video.py

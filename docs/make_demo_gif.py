@@ -86,6 +86,14 @@ def main():
     frames.append(make(screen + ["", "code MIT · data CC BY 4.0 · verify.py --selftest: 19 checks"]))
     durations.append(1800)
 
+    # poster/preview frame (first frame is what chat/social previews show): representative output, not blank
+    poster = []
+    for cmd, out in blocks:
+        poster.append("$ " + cmd)
+        poster.extend(out[:6])
+    frames[0] = make(poster[:23])
+    durations[0] = 1400
+
     # global palette from the first frame reduces size a lot
     pal = frames[0].quantize(colors=48, method=Image.Quantize.MEDIANCUT)
     q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in frames]

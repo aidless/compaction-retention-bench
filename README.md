@@ -165,14 +165,15 @@ overrides and repetition count.
 ## Related follow-up (internal extended line, not reproduced here)
 
 A larger internal evaluation line on 50 cases and a decision/constraint type-strengthening
-pool (32 cases over four rounds) reports 95% cluster-bootstrap CIs. On the 32-case pool,
-`summary2` (four-round merge) vs `edge` on decision-type evidence is **+0.287 [0.140, 0.435]**
-(passes), vs `keyword` **+0.190 [0.017, 0.356]** (passes; borderline, lower bound +0.017).
-The pre-registered primary criterion is met, but as a borderline cumulative result: the
-fourth round alone was not significant (+0.097 [−0.167, 0.347] vs edge; +0.181
-[−0.083, 0.431] vs keyword). Those numbers come from separate fixtures
-(`evals/compaction-retention`) and are **not** asserted by this repo's `verify.py`; the
-5-fixture numbers above and their checks are unchanged.
+pool (40 cases over five rounds) reports 95% cluster-bootstrap CIs. On the 40-case pool,
+`summary2` (five-round merge) vs `edge` on decision-type evidence is **+0.167 [0.012, 0.323]**
+(passes), vs `keyword` **+0.108 [−0.045, 0.264]** (does not pass). The pre-registered
+primary criterion is therefore not met: the claim that `summary2` is consistently better
+than keyword selection on decision-type evidence is retracted. (An earlier 32-case pool
+had passed narrowly with +0.190 [0.017, 0.356]; the fifth round was adverse for `summary2`,
+overall retention 0.150 vs 0.425 edge / 0.475 keyword.) Those numbers come from separate
+fixtures (`evals/compaction-retention`) and are **not** asserted by this repo's `verify.py`;
+the 5-fixture numbers above and their checks are unchanged.
 
 ## License
 

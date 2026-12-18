@@ -175,6 +175,19 @@ overall retention 0.150 vs 0.425 edge / 0.475 keyword.) Those numbers come from 
 fixtures (`evals/compaction-retention`) and are **not** asserted by this repo's `verify.py`;
 the 5-fixture numbers above and their checks are unchanged.
 
+A sensitivity follow-up showed the 40-case decision-retention result is not stable to
+leaving out whole batches or single cases, while the `answer_score` (final-answer lexical
+fact match) advantage survived every leave-one-batch-out check (lower bounds ≥ +0.090 vs
+edge and ≥ +0.132 vs keyword, n=40). A fresh 8-case batch (t41–t48, selected by a fixed
+rule and pre-registered on 2026-12-19 before collection) then confirmed `answer_score`:
+`summary2` vs edge **+0.264 [+0.153, +0.375]** and vs keyword **+0.194 [+0.056, +0.319]**
+(paired 95% cluster-bootstrap CIs, n=8; both lower bounds > 0). In that fresh batch
+verbatim retention differences were not significant (+0.100 [−0.092, 0.300] vs edge;
++0.050 [−0.117, 0.208] vs keyword). The hypothesis originated from post-hoc inspection of
+the 40-case pool, so confirmation rests on the fresh batch only; the retracted
+decision-retention claim remains retracted. These numbers are **not** asserted by this
+repo's `verify.py`.
+
 ## License
 
 Code: MIT. Data, fixtures and text: CC BY 4.0. See [LICENSE](LICENSE).

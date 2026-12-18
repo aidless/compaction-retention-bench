@@ -89,6 +89,16 @@ bootstrap 区间：40 例池中 `summary2`（五轮合并）相对 `edge` 的 de
 0.150，edge 0.425 / keyword 0.475）。这些数字来自独立夹具（`evals/compaction-retention`），
 **不由**本仓 `verify.py` 断言；本仓 5 例读数与判据不变。
 
+敏感性跟进显示：40 例池的 decision 逐字留存结论留一批次/留一案例都不稳，而 `answer_score`
+（最终答案的词法事实命中分）的 summary2 优势在留一批次检查下全部稳健（对 edge 下界
+≥ +0.090、对 keyword ≥ +0.132，n=40）。随后 8 个全新案例（t41–t48，固定规则选样，
+2026-12-19 采集前预注册）确认了 `answer_score`：summary2 相对 edge
+**+0.264 [+0.153, +0.375]**，相对 keyword **+0.194 [+0.056, +0.319]**（配对 95%
+cluster bootstrap CI，n=8，两个下界均 > 0）。该批逐字留存差异不显著（对 edge
++0.100 [−0.092, 0.300]、对 keyword +0.050 [−0.117, 0.208]）。假设来自 40 例池的事后
+观察，确认效力只由新批次承担；已撤回的 decision 逐字留存宣称保持撤回。这些数字同样
+**不由**本仓 `verify.py` 断言。
+
 ## 许可
 
 代码 MIT；数据、案例与文本 CC BY 4.0，见 [LICENSE](LICENSE)。

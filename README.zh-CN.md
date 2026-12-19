@@ -81,6 +81,9 @@ python3 report.py                    # 重建 RESULTS.md
 
 ## 相关后续（内部扩展线，未并入本仓）
 
+对外短版：[`docs/REPLICATION-LESSONS.md`](docs/REPLICATION-LESSONS.md)（三批预注册复现经过与撤回）；
+配套 thread 文案：[`launch/x-thread-followup.md`](launch/x-thread-followup.md)。
+
 同一研究线的更大内部评测（50 例全量 + 决策/约束类型强化五轮 40 例池）报告了 95% cluster
 bootstrap 区间：40 例池中 `summary2`（五轮合并）相对 `edge` 的 decision 类逐字留存
 Δ **+0.167 [0.012, 0.323]**（过线），相对 `keyword` **+0.108 [−0.045, 0.264]**（未过线）。

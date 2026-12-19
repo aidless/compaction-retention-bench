@@ -164,6 +164,10 @@ overrides and repetition count.
 
 ## Related follow-up (internal extended line, not reproduced here)
 
+Short outward-facing summary: [`docs/REPLICATION-LESSONS.md`](docs/REPLICATION-LESSONS.md)
+(what happened across the three pre-registered batches and what was retracted);
+follow-up thread copy: [`launch/x-thread-followup.md`](launch/x-thread-followup.md).
+
 A larger internal evaluation line on 50 cases and a decision/constraint type-strengthening
 pool (40 cases over five rounds) reports 95% cluster-bootstrap CIs. On the 40-case pool,
 `summary2` (five-round merge) vs `edge` on decision-type evidence is **+0.167 [0.012, 0.323]**

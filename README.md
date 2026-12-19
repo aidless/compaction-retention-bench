@@ -201,7 +201,17 @@ stripping markdown/punctuation from both answers and must tokens raises batch-2
 `summary2` vs edge from +0.056 to +0.139/+0.167 (diagnostic only; the pre-registered
 criterion remains unmet), and the batch-1 vs batch-2 gap on edge is 0.208 (permutation
 p=0.012). With batch-2's effect size, an 8-case third batch would have ~18% power vs
-edge and ~7% vs keyword, so another small batch of the same design is not planned. The
+edge and ~7% vs keyword, so another small batch of the same design is not planned. A
+third pre-registered batch (t57–t64) used a pre-registered format-robust scoring rule
+(strip markdown/punctuation/whitespace, keep Unicode letters/digits) and, because the
+original models were unavailable, an approved model-channel amendment (answer/judge:
+`commandcode/deepseek/deepseek-v4.1-flash`; summary: `opencode-zen-free/deepseek-v4.1-flash-free`).
+It also did not pass: robust `summary2` vs edge **+0.125 [−0.028, +0.292]**, vs keyword
+**−0.056 [−0.236, +0.111]** (n=8; both CIs include 0); strict `answer_score` was
++0.125 [0.000, +0.236] / −0.014 [−0.153, +0.125]; `summary2` overall retention was 0.042
+with 7 failed compression chunks. Pooling all three 8-case batches (24 cases, exploratory)
+gives robust +0.208 [+0.111, +0.310] vs edge and +0.130 [+0.023, +0.241] vs keyword,
+driven by the first batch; this is not a confirmatory claim. The
 hypothesis originated from post-hoc inspection of the 40-case pool, and the retracted
 decision-retention claim remains retracted. These numbers are **not** asserted by this
 repo's `verify.py`.

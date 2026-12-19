@@ -195,7 +195,13 @@ while t49–t54 stayed on the original route; the pre-specified opendesign-only 
 vs keyword). Pooling both 8-case batches (16 cases, exploratory) still gives
 **+0.160 [+0.076, +0.243]** vs edge and **+0.111 [+0.028, +0.201]** vs keyword, but that
 is driven by the first batch. The claim that the answer-score advantage generalizes is
-therefore retracted; the first batch's result stands only as a single confirmation. The
+therefore retracted; the first batch's result stands only as a single confirmation. A
+read-only follow-up suggests the lexical answer score is sensitive to formatting:
+stripping markdown/punctuation from both answers and must tokens raises batch-2
+`summary2` vs edge from +0.056 to +0.139/+0.167 (diagnostic only; the pre-registered
+criterion remains unmet), and the batch-1 vs batch-2 gap on edge is 0.208 (permutation
+p=0.012). With batch-2's effect size, an 8-case third batch would have ~18% power vs
+edge and ~7% vs keyword, so another small batch of the same design is not planned. The
 hypothesis originated from post-hoc inspection of the 40-case pool, and the retracted
 decision-retention claim remains retracted. These numbers are **not** asserted by this
 repo's `verify.py`.

@@ -1,5 +1,7 @@
 # X thread 后续（预注册复现失败，8 条中文 + 7 条英文）
 
+> **已发布（2026-12-19）**：https://x.com/aidless123/status/2134261575230066718 （@aidless123，中文版 9 条；英文版未发）
+>
 > 用途：5 例主 thread 之后的「后续实验」发布稿。数字来自内部扩展线（未由本仓 verify.py 断言），
 > 可对照 README「Related follow-up」与 docs/REPLICATION-LESSONS.md。
 

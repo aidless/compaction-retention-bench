@@ -1,0 +1,99 @@
+{
+  "spec_version": "1.0",
+  "line": "compaction-retention (extended internal line) — worked example",
+  "note": "Extended-line numbers are not asserted by verify.py; see docs/REPLICATION-LESSONS.md.",
+  "claims": [
+    {
+      "id": "c1",
+      "claim": "50-case offline four arms: verbatim retention full 1.000 / summary 0.632 / keyword 0.561 / edge 0.413.",
+      "status": "descriptive",
+      "design": {
+        "n": 50,
+        "arms": ["full", "summary", "keyword", "edge"],
+        "endpoint": "verbatim evidence retention (lexical)",
+        "rule": "mean over 3 repeats; cluster bootstrap, exploratory"
+      },
+      "evidence": ["docs/REPLICATION-LESSONS.md#what-this-means", "docs/CLAIM-INDEX-SPEC.md#worked-example"],
+      "boundary": "Extended internal line (not in this repo's verify.py); n=50, 3 repeats, lexical metric, mixed model routes."
+    },
+    {
+      "id": "c2",
+      "claim": "Live production pipeline (50 cases): summary2 − official retention +0.207 [0.062, 0.337]; final-answer facts +0.020 [−0.063, 0.100] (not significant).",
+      "status": "descriptive",
+      "design": {
+        "prereg": "evals/compaction-retention/prereg/EXTERNAL50.md",
+        "n": 50,
+        "arms": ["official", "summary2"],
+        "endpoint": "retention; final-answer fact score",
+        "rule": "paired 95% cluster-bootstrap, 45 valid pairs"
+      },
+      "evidence": ["docs/REPLICATION-LESSONS.md#what-this-means", "README.md#related-follow-up-internal-extended-line-not-reproduced-here"],
+      "boundary": "n=45 valid pairs out of 50; single repeat after resource constraint; internal line."
+    },
+    {
+      "id": "c3",
+      "claim": "summary2 (five-round merged summary) is consistently better than keyword selection on decision-type evidence retention.",
+      "status": "retracted",
+      "design": {
+        "prereg": "evals/compaction-retention/prereg/TYPE_EXT5.md",
+        "n": 40,
+        "arms": ["edge", "keyword", "summary2"],
+        "endpoint": "decision-type verbatim retention",
+        "rule": "paired 95% cluster-bootstrap CI lower bound > 0 vs both edge and keyword",
+        "primary_met": false,
+        "effect": {"delta": 0.108, "ci": [-0.045, 0.264], "direction": "positive"}
+      },
+      "evidence": ["docs/REPLICATION-LESSONS.md#the-claim-we-wanted-to-make", "README.md#related-follow-up-internal-extended-line-not-reproduced-here"],
+      "boundary": "40-case pool, 5 rounds of 8 new cases; fifth round adverse (summary2 overall retention 0.150 vs 0.425/0.475).",
+      "retraction": "docs/REPLICATION-LESSONS.md#the-claim-we-wanted-to-make"
+    },
+    {
+      "id": "c5",
+      "claim": "Fresh pre-registered batch t41–t48: answer_score summary2 − edge +0.264 [0.153, 0.375] and − keyword +0.194 [0.056, 0.319] (this batch only).",
+      "status": "confirmed",
+      "design": {
+        "prereg": "evals/compaction-retention/prereg/ANSWER_EXT.md",
+        "prereg_ts": "2026-12-19T07:06:03",
+        "first_data_ts": "2026-12-19T07:06:44",
+        "n": 8,
+        "arms": ["edge", "keyword", "summary2"],
+        "endpoint": "answer_score (final-answer lexical fact match)",
+        "rule": "paired 95% cluster-bootstrap CI lower bound > 0 on both comparisons",
+        "primary_met": true,
+        "effect": {"delta": 0.264, "ci": [0.153, 0.375], "direction": "positive"}
+      },
+      "evidence": ["README.md#related-follow-up-internal-extended-line-not-reproduced-here", "docs/REPLICATION-LESSONS.md#then-we-tested-that-on-fresh-pre-registered-batches"],
+      "boundary": "n=8, one batch, one model route; a separate claim about generalization is c4 (retracted)."
+    },
+    {
+      "id": "c4",
+      "claim": "The answer_score advantage of summary2 over edge/keyword generalizes to new samples.",
+      "status": "retracted",
+      "design": {
+        "prereg": "evals/compaction-retention/prereg/ANSWER_EXT2.md; evals/compaction-retention/prereg/ANSWER_ROBUST_BATCH.md",
+        "n": 16,
+        "arms": ["edge", "keyword", "summary2"],
+        "endpoint": "answer_score / answer_score_robust",
+        "rule": "paired 95% cluster-bootstrap CI lower bound > 0 on both comparisons",
+        "primary_met": false,
+        "effect": {"delta": 0.056, "ci": [-0.028, 0.139], "direction": "positive"}
+      },
+      "evidence": ["docs/REPLICATION-LESSONS.md#then-we-tested-that-on-fresh-pre-registered-batches", "README.md#related-follow-up-internal-extended-line-not-reproduced-here"],
+      "boundary": "Batch 2 (t49–t56, mixed provider after AMEND1) and batch 3 (t57–t64, format-robust rule, amended model channel) both missed; pooled 24-case result is exploratory only.",
+      "retraction": "docs/REPLICATION-LESSONS.md#then-we-tested-that-on-fresh-pre-registered-batches"
+    },
+    {
+      "id": "c6",
+      "claim": "5-fixture practitioner bench headline numbers (one-shot arms, production split-feed, pruner ablation).",
+      "status": "descriptive",
+      "design": {
+        "n": 5,
+        "arms": ["full", "edge", "keyword", "summary", "dsh (prompt replica)"],
+        "endpoint": "verbatim retention / lexical answer score / judge answer score",
+        "rule": "verify.py --selftest (19 assertions)"
+      },
+      "evidence": ["verify.py", "RESULTS.md", "README.md#results-built-2026-12-16-5-fixtures"],
+      "boundary": "5 sanitized fixtures, one machine, known model-snapshot confound; directional, not a leaderboard."
+    }
+  ]
+}

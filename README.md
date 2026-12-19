@@ -167,6 +167,7 @@ overrides and repetition count.
 Short outward-facing summary: [`docs/REPLICATION-LESSONS.md`](docs/REPLICATION-LESSONS.md)
 (what happened across the three pre-registered batches and what was retracted);
 follow-up thread copy: [`launch/x-thread-followup.md`](launch/x-thread-followup.md).
+Claim-indexed reporting one-page spec and worked example: [`docs/CLAIM-INDEX-SPEC.md`](docs/CLAIM-INDEX-SPEC.md), [`docs/claims.compaction-followup.json`](docs/claims.compaction-followup.json).
 
 A larger internal evaluation line on 50 cases and a decision/constraint type-strengthening
 pool (40 cases over five rounds) reports 95% cluster-bootstrap CIs. On the 40-case pool,

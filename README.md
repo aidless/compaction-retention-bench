@@ -183,8 +183,20 @@ rule and pre-registered on 2026-12-19 before collection) then confirmed `answer_
 `summary2` vs edge **+0.264 [+0.153, +0.375]** and vs keyword **+0.194 [+0.056, +0.319]**
 (paired 95% cluster-bootstrap CIs, n=8; both lower bounds > 0). In that fresh batch
 verbatim retention differences were not significant (+0.100 [−0.092, 0.300] vs edge;
-+0.050 [−0.117, 0.208] vs keyword). The hypothesis originated from post-hoc inspection of
-the 40-case pool, so confirmation rests on the fresh batch only; the retracted
++0.050 [−0.117, 0.208] vs keyword).
+
+An independent second fresh 8-case batch (t49–t56, pre-registered before collection) did
+**not** replicate: `summary2` vs edge **+0.056 [−0.028, +0.139]**, vs keyword
+**+0.028 [−0.028, +0.097]** (n=8; both CIs include 0). During collection the answer model
+returned HTTP 402 (`insufficient_balance`), so a pre-registered amendment reran t55–t56
+(24 cells) via a ModelScope route serving the same DeepSeek-V4.1-Flash-1214 checkpoint,
+while t49–t54 stayed on the original route; the pre-specified opendesign-only sensitivity
+(t49–t54, n=6) also did not pass (+0.056 [−0.019, +0.148] vs edge; +0.019 [0.000, +0.056]
+vs keyword). Pooling both 8-case batches (16 cases, exploratory) still gives
+**+0.160 [+0.076, +0.243]** vs edge and **+0.111 [+0.028, +0.201]** vs keyword, but that
+is driven by the first batch. The claim that the answer-score advantage generalizes is
+therefore retracted; the first batch's result stands only as a single confirmation. The
+hypothesis originated from post-hoc inspection of the 40-case pool, and the retracted
 decision-retention claim remains retracted. These numbers are **not** asserted by this
 repo's `verify.py`.
 

@@ -216,10 +216,13 @@ It also did not pass: robust `summary2` vs edge **+0.125 [−0.028, +0.292]**, v
 +0.125 [0.000, +0.236] / −0.014 [−0.153, +0.125]; `summary2` overall retention was 0.042
 with 7 failed compression chunks. Pooling all three 8-case batches (24 cases, exploratory)
 gives robust +0.208 [+0.111, +0.310] vs edge and +0.130 [+0.023, +0.241] vs keyword,
-driven by the first batch; this is not a confirmatory claim. The
-hypothesis originated from post-hoc inspection of the 40-case pool, and the retracted
-decision-retention claim remains retracted. These numbers are **not** asserted by this
-repo's `verify.py`.
+driven by the first batch; this is not a confirmatory claim. Across the three batches
+the answer-score advantage of `summary2` is not confirmed (the first batch was a single
+confirmation, the second did not replicate, and the pre-registered robust third batch
+did not pass); no further same-design small batches are planned, and the
+pre-registrations, data and documents are retained as-is. The hypothesis originated
+from post-hoc inspection of the 40-case pool, and the retracted decision-retention claim
+remains retracted. These numbers are **not** asserted by this repo's `verify.py`.
 
 ## License
 

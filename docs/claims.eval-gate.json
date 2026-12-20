@@ -1,0 +1,104 @@
+{
+  "spec_version": "1.0",
+  "line": "eval-gate demo scenarios — second worked example (same schema)",
+  "note": "Sibling repo aidless/eval-gate. Verdicts observed by `python3 -m eval_gate.cli demo` on 2026-12-19 (10/10 match expected, exit 0, seed 20261103). Fixtures are frozen demo data, not claims about real models.",
+  "claims": [
+    {
+      "id": "eg1",
+      "claim": "p2_regression: candidate pass rate 80.63% vs baseline 87.92% (delta -7.29pp), paired 95% CI [-0.0875, -0.0583] entirely below the -3% tolerance, verdict BLOCK.",
+      "status": "descriptive",
+      "design": {
+        "n": 480,
+        "arms": ["candidate", "baseline"],
+        "endpoint": "verdict (G1 absolute floor / G2 regression / G5 sample rules)",
+        "rule": "paired family-stratified bootstrap 95% CI, max_regression=0.03, seed=20261103"
+      },
+      "evidence": [
+        "https://github.com/aidless/eval-gate/blob/main/eval_gate/demo_data/scenarios/p2_regression/scenario.json",
+        "eval-gate: python3 -m eval_gate.cli demo -> p2_regression expected=BLOCK actual=BLOCK pass_rate=0.8063 delta=-0.0729"
+      ],
+      "boundary": "Frozen demo fixture (480 shared items), seed 20261103; illustrates the gate's verdict semantics, not a real-model claim."
+    },
+    {
+      "id": "eg2",
+      "claim": "p3_false_green: naive length check looks 100% green, but the authoritative rubric pass rate is 79.17% (< 80% floor), verdict FAIL.",
+      "status": "descriptive",
+      "design": {
+        "n": 480,
+        "arms": ["candidate", "baseline"],
+        "endpoint": "verdict (absolute floor G1)",
+        "rule": "min_pass=0.80 on authoritative rubric score"
+      },
+      "evidence": [
+        "https://github.com/aidless/eval-gate/blob/main/eval_gate/demo_data/scenarios/p3_false_green/scenario.json",
+        "eval-gate: python3 -m eval_gate.cli demo -> p3_false_green expected=FAIL actual=FAIL pass_rate=0.7917"
+      ],
+      "boundary": "Frozen demo fixture; shows the naive-vs-authoritative scoring gap, not a real-model claim."
+    },
+    {
+      "id": "eg3",
+      "claim": "p6_math_passk: candidate pass@1 59.5% vs baseline pass@5 83.3% is not comparable; the tool refuses with an input error containing 'pass@1'.",
+      "status": "descriptive",
+      "design": {
+        "n": 42,
+        "arms": ["candidate pass@1", "baseline pass@5"],
+        "endpoint": "input validation (refuse comparison)",
+        "rule": "inconsistent pass@k must exit 2 with error"
+      },
+      "evidence": [
+        "https://github.com/aidless/eval-gate/blob/main/eval_gate/demo_data/scenarios/p6_math_passk/scenario.json",
+        "eval-gate: python3 -m eval_gate.cli demo -> p6_math_passk expected=error contains='pass@1' actual=ERROR"
+      ],
+      "boundary": "Frozen demo fixture; only the comparability refusal is asserted, not any model score."
+    },
+    {
+      "id": "eg4",
+      "claim": "p10_judge_calibration: declaring scorer_version v1 for baseline and v2 for candidate makes the delta non-comparable (G2 not_comparable, flag scorer_changed), verdict REVIEW at 83.96% vs 88.96% (-5.0pp).",
+      "status": "descriptive",
+      "design": {
+        "n": 480,
+        "arms": ["candidate", "baseline"],
+        "endpoint": "verdict (G10-scorer)",
+        "rule": "different declared scorer_version -> REVIEW + scorer_changed"
+      },
+      "evidence": [
+        "https://github.com/aidless/eval-gate/blob/main/eval_gate/demo_data/scenarios/p10_judge_calibration/scenario.json",
+        "eval-gate: python3 -m eval_gate.cli demo -> p10_judge_calibration expected=REVIEW actual=REVIEW pass_rate=0.8396 delta=-0.0500"
+      ],
+      "boundary": "Frozen demo fixture; the guard only compares declared scorer versions (see eg6 for the blind spot)."
+    },
+    {
+      "id": "eg5",
+      "claim": "eval-gate demo reproduces all 10 frozen scenario expectations (10/10, exit 0, seed 20261103).",
+      "status": "descriptive",
+      "design": {
+        "n": 10,
+        "arms": ["scenarios p1..p10"],
+        "endpoint": "demo match count",
+        "rule": "each scenario's actual verdict/error equals its frozen 'expected'"
+      },
+      "evidence": [
+        "eval-gate: python3 -m eval_gate.cli demo -> '10/10 符合预期' (exit 0)",
+        "https://github.com/aidless/eval-gate/blob/main/eval_gate/demo_data/dataset.jsonl"
+      ],
+      "boundary": "Demo fixtures only; measured 2026-12-19 on the local checkout."
+    },
+    {
+      "id": "eg6",
+      "claim": "Boundary: when both sides declare the same scorer_version, G10-scorer passes even though a fixed judge can make version-dependent errors across agent versions (not detected).",
+      "status": "descriptive",
+      "design": {
+        "n": 480,
+        "arms": ["candidate", "baseline"],
+        "endpoint": "G10-scorer",
+        "rule": "declared scorer_version equality only; no judge-version-dependent error model"
+      },
+      "evidence": [
+        "https://github.com/aidless/eval-gate/blob/run-identity-fields/docs/JUDGE-VERSION-BOUNDARY.md",
+        "https://github.com/aidless/eval-gate/blob/run-identity-fields/tests/test_judge_version_boundary.py",
+        "arXiv:2609.34198v2 (Frozen Judges, Moving Agents)"
+      ],
+      "boundary": "Documented structural blind spot; the two assertions pin it (declared mismatch -> REVIEW; same declared version -> G10 pass)."
+    }
+  ]
+}

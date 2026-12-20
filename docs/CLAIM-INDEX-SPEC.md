@@ -4,6 +4,8 @@
 > and to its current status. This is the "claim-indexed reporting standard" proposed in
 > arXiv:2610.27610 (*Auditing the Product, Not the Recursion*), in a minimal machine-readable
 > form. Worked example on this repo's compaction line: `claims.compaction-followup.json`.
+Second worked example (sibling repo `aidless/eval-gate` demo verdicts, same schema):
+`claims.eval-gate.json`.
 
 ## One record per claim (JSON)
 

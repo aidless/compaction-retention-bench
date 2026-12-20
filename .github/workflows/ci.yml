@@ -20,5 +20,10 @@ jobs:
         run: |
           python3 report.py --out /tmp/RESULTS.md > /dev/null
           diff -u RESULTS.md /tmp/RESULTS.md
+      - name: claim-index records (receipt completeness, both worked examples)
+        run: |
+          python3 scripts/claim_index_check.py --selftest
+          python3 scripts/claim_index_check.py docs/claims.compaction-followup.json
+          python3 scripts/claim_index_check.py docs/claims.eval-gate.json
       - name: compile check
-        run: python3 -m py_compile bench.py report.py verify.py live_probe.py docs/make_chart.py docs/make_demo_gif.py video/render_video.py
+        run: python3 -m py_compile bench.py report.py verify.py live_probe.py docs/make_chart.py docs/make_demo_gif.py video/render_video.py scripts/claim_index_check.py

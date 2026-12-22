@@ -94,8 +94,8 @@
         "rule": "declared scorer_version equality only; no judge-version-dependent error model"
       },
       "evidence": [
-        "https://github.com/aidless/eval-gate/blob/run-identity-fields/docs/JUDGE-VERSION-BOUNDARY.md",
-        "https://github.com/aidless/eval-gate/blob/run-identity-fields/tests/test_judge_version_boundary.py",
+        "https://github.com/aidless/eval-gate/blob/main/docs/JUDGE-VERSION-BOUNDARY.md",
+        "https://github.com/aidless/eval-gate/blob/main/tests/test_judge_version_boundary.py",
         "arXiv:2609.34198v2 (Frozen Judges, Moving Agents)"
       ],
       "boundary": "Documented structural blind spot; the two assertions pin it (declared mismatch -> REVIEW; same declared version -> G10 pass)."
